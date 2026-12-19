@@ -3,15 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Volunteer | Pawsitive Hope Inc.</title>
-  <meta name="description" content="Volunteer with Pawsitive Hope Inc. Help with events, transport, fostering support, or clinic days. Make a difference for animals in need.">
+  <title>Volunteer | Pawsitive Hope Inc. Stark County Rescue</title>
+  <meta name="description" content="Volunteer with Pawsitive Hope Inc. Help with events, transport, clinic days, and foster support for animals in Stark County and Northeast Ohio.">
+  <link rel="canonical" href="https://pawsitivehope.org/volunteer">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pawsitivehope.org/volunteer">
+  <meta property="og:title" content="Volunteer | Pawsitive Hope Inc. Stark County Rescue">
+  <meta property="og:description" content="Volunteer with Pawsitive Hope Inc. Help with events, transport, clinic days, and foster support for animals in Stark County and Northeast Ohio.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=80">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["NonprofitOrganization", "Organization"],
+    "name": "Pawsitive Hope Inc.",
+    "url": "https://pawsitivehope.org/",
+    "email": "info@pawsitivehope.org",
+    "description": "Pawsitive Hope Inc. is a 501(c)(3) nonprofit, vet-run animal rescue serving Stark County, Ohio and Northeast Ohio. It provides advanced medical care, foster-to-adopt programs, and support for special-needs animals.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Stark County, Ohio" },
+      { "@type": "AdministrativeArea", "name": "Northeast Ohio" }
+    ],
+    "nonprofitStatus": "Nonprofit501c3",
+    "sameAs": [
+      "https://www.facebook.com/PawsitiveHope/",
+      "https://www.instagram.com/pawsitivehopeinc/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Pawsitive Hope Inc.",
+    "url": "https://pawsitivehope.org/",
+    "description": "Official website of Pawsitive Hope Inc., a 501(c)(3) animal rescue serving Stark County and Northeast Ohio.",
+    "publisher": {
+      "@type": "NonprofitOrganization",
+      "name": "Pawsitive Hope Inc.",
+      "url": "https://pawsitivehope.org/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pawsitivehope.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Volunteer", "item": "https://pawsitivehope.org/volunteer" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">Pawsitive <span>Hope</span></div>
-      <ul>
+      <a href="index.html" class="logo">Pawsitive <span>Hope</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <ul id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="adopt.html">Adopt</a></li>
@@ -26,9 +82,10 @@
     </nav>
   </header>
   <section>
-    <h2>Volunteer With Us</h2>
+    <h1 class="page-heading">Volunteer With Us</h1>
     <p class="subtitle">Not everyone can foster or adopt, but every volunteer helps animals get the care and homes they deserve.</p>
     <div style="max-width:800px; margin:0 auto; background:white; padding:2rem; border-radius:20px;">
+      <h2>Ways to Help</h2>
       <p>Opportunities include helping at events, transport, social media support, fundraising, clinic assistance, and more. We also volunteer at community spay/neuter and vaccine clinics.</p>
       <p style="margin-top:1.5rem;">To get started, email <a href="mailto:info@pawsitivehope.org">info@pawsitivehope.org</a> and tell us how you'd like to help.</p>
     </div>
@@ -36,5 +93,6 @@
   <footer>
     <p>Thank you for considering volunteering!</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>

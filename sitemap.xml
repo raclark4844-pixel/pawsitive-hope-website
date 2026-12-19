@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pawsitivehope.org/</loc><priority>1.0</priority></url>
-  <url><loc>https://pawsitivehope.org/about.html</loc><priority>0.8</priority></url>
-  <url><loc>https://pawsitivehope.org/adopt.html</loc><priority>0.9</priority></url>
-  <url><loc>https://pawsitivehope.org/foster.html</loc><priority>0.8</priority></url>
-  <url><loc>https://pawsitivehope.org/volunteer.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pawsitivehope.org/donate.html</loc><priority>0.9</priority></url>
-  <url><loc>https://pawsitivehope.org/programs.html</loc><priority>0.8</priority></url>
-  <url><loc>https://pawsitivehope.org/faq.html</loc><priority>0.7</priority></url>
-  <url><loc>https://pawsitivehope.org/contact.html</loc><priority>0.6</priority></url>
+  <url><loc>https://pawsitivehope.org/about</loc><priority>0.8</priority></url>
+  <url><loc>https://pawsitivehope.org/adopt</loc><priority>0.9</priority></url>
+  <url><loc>https://pawsitivehope.org/foster</loc><priority>0.8</priority></url>
+  <url><loc>https://pawsitivehope.org/volunteer</loc><priority>0.7</priority></url>
+  <url><loc>https://pawsitivehope.org/donate</loc><priority>0.9</priority></url>
+  <url><loc>https://pawsitivehope.org/programs</loc><priority>0.8</priority></url>
+  <url><loc>https://pawsitivehope.org/faq</loc><priority>0.7</priority></url>
+  <url><loc>https://pawsitivehope.org/contact</loc><priority>0.6</priority></url>
 </urlset>

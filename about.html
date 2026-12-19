@@ -3,15 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | Pawsitive Hope Inc. - Vet-Run Animal Rescue</title>
-  <meta name="description" content="Learn about Pawsitive Hope Inc., founded by Dr. Stacy Bridges, DVM. Our mission is advanced medical care, education on spay/neuter, and finding homes for special needs animals.">
+  <title>About Pawsitive Hope Inc. | Ohio Animal Rescue Nonprofit</title>
+  <meta name="description" content="Learn about Pawsitive Hope Inc., a vet-run 501(c)(3) animal rescue serving Stark County and Northeast Ohio with medical care and foster-to-adopt programs.">
+  <link rel="canonical" href="https://pawsitivehope.org/about">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pawsitivehope.org/about">
+  <meta property="og:title" content="About Pawsitive Hope Inc. | Ohio Animal Rescue Nonprofit">
+  <meta property="og:description" content="Learn about Pawsitive Hope Inc., a vet-run 501(c)(3) animal rescue serving Stark County and Northeast Ohio with medical care and foster-to-adopt programs.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=80">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["NonprofitOrganization", "Organization"],
+    "name": "Pawsitive Hope Inc.",
+    "url": "https://pawsitivehope.org/",
+    "email": "info@pawsitivehope.org",
+    "description": "Pawsitive Hope Inc. is a 501(c)(3) nonprofit, vet-run animal rescue serving Stark County, Ohio and Northeast Ohio. It provides advanced medical care, foster-to-adopt programs, and support for special-needs animals.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Stark County, Ohio" },
+      { "@type": "AdministrativeArea", "name": "Northeast Ohio" }
+    ],
+    "nonprofitStatus": "Nonprofit501c3",
+    "sameAs": [
+      "https://www.facebook.com/PawsitiveHope/",
+      "https://www.instagram.com/pawsitivehopeinc/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Pawsitive Hope Inc.",
+    "url": "https://pawsitivehope.org/",
+    "description": "Official website of Pawsitive Hope Inc., a 501(c)(3) animal rescue serving Stark County and Northeast Ohio.",
+    "publisher": {
+      "@type": "NonprofitOrganization",
+      "name": "Pawsitive Hope Inc.",
+      "url": "https://pawsitivehope.org/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pawsitivehope.org/" },
+      { "@type": "ListItem", "position": 2, "name": "About", "item": "https://pawsitivehope.org/about" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">Pawsitive <span>Hope</span></div>
-      <ul>
+      <a href="index.html" class="logo">Pawsitive <span>Hope</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <ul id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="adopt.html">Adopt</a></li>
@@ -26,14 +82,14 @@
     </nav>
   </header>
   <section>
-    <h2>About Pawsitive Hope</h2>
+    <h1 class="page-heading">About Pawsitive Hope Inc.</h1>
     <p class="subtitle">A vet-run rescue with many parts, focused on medical needs and creating families.</p>
     <div style="max-width:800px; margin:0 auto; background:white; padding:2rem; border-radius:20px;">
-      <h3>Who We Are</h3>
+      <h2 style="margin-top:0;">Who We Are</h2>
       <p>Pawsitive Hope Inc. is an animal rescue that takes in animals with medical issues from shelters, owner-surrendered medical cases, and provides medical/surgical care to animals from other rescues. We educate the public on spay/neuter benefits, assist low-income families, and run the Fix-a-Family program.</p>
-      <h3 style="margin-top:2rem;">Founder</h3>
+      <h2 style="margin-top:2rem;">Founder</h2>
       <p><strong>Stacy Bridges, DVM</strong><br>Graduate of The Ohio State University 2007. Board member of Pawsitive Ohio. She has donated her time and expertise since founding the organization in 2009 to care for rescue animals and help adopters understand medical needs.</p>
-      <h3 style="margin-top:2rem;">Our Mission</h3>
+      <h2 style="margin-top:2rem;">Our Mission</h2>
       <ul>
         <li>Diagnose and treat animals while providing full medical information to adopters.</li>
         <li>Educate the public about overpopulation and the benefits of spay and neuter.</li>
@@ -46,5 +102,6 @@
     <p><strong>Pawsitive Hope, Inc.</strong> · Email: <a href="mailto:info@pawsitivehope.org">info@pawsitivehope.org</a></p>
     <p>Website redesign by Demore Technology Solutions</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
