@@ -52,6 +52,26 @@
       "permanent": true
     },
     {
+      "source": "/animals-in-medical-care/furever-fosters",
+      "destination": "/programs/furever-foster-hospice",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care/furever-fosters/",
+      "destination": "/programs/furever-foster-hospice",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care/special-medical-needs-animals",
+      "destination": "/programs/advanced-medical-cases",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care/special-medical-needs-animals/",
+      "destination": "/programs/advanced-medical-cases",
+      "permanent": true
+    },
+    {
       "source": "/animals-in-medical-care/:path*",
       "destination": "/programs",
       "permanent": true
