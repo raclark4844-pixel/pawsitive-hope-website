@@ -6,12 +6,22 @@
   <title>About Us | Pawsitive Hope Inc. - Vet-Run Animal Rescue</title>
   <meta name="description" content="Learn about Pawsitive Hope Inc., founded by Dr. Stacy Bridges, DVM. Our mission is advanced medical care, education on spay/neuter, and finding homes for special needs animals.">
   <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SBGFF6R65"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6SBGFF6R65');
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <nav>
-      <div class="logo">Pawsitive <span>Hope</span></div>
-      <ul>
+      <a href="index.html" class="logo">Pawsitive <span>Hope</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">Menu</button>
+      <ul id="site-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="adopt.html">Adopt</a></li>
@@ -25,6 +35,7 @@
       <a href="donate.html" class="cta-btn">Donate Now</a>
     </nav>
   </header>
+  <main id="main-content" tabindex="-1">
   <section>
     <h2>About Pawsitive Hope</h2>
     <p class="subtitle">A vet-run rescue with many parts, focused on medical needs and creating families.</p>
@@ -42,9 +53,11 @@
       <p style="margin-top:1.5rem;">We believe caring for animals is about education, outreach, and compassion — not just medical care. "Rescue medicine" should match standards for owned animals whenever possible.</p>
     </div>
   </section>
+  </main>
   <footer>
     <p><strong>Pawsitive Hope, Inc.</strong> · Email: <a href="mailto:info@pawsitivehope.org">info@pawsitivehope.org</a></p>
     <p>Website redesign by Demore Technology Solutions</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
