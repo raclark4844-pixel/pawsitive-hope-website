@@ -88,19 +88,27 @@ footer a { color: var(--accent); }
 
 @media (max-width: 768px) {
   .hero h1 { font-size: 2.5rem; }
-  nav { flex-wrap: wrap; padding: 0.85rem 1.25rem; }
-  .logo { order: 1; }
-  .cta-btn { order: 2; margin-left: auto; padding: 0.5rem 0.9rem; font-size: 0.95rem; }
-  .nav-toggle { display: inline-flex; order: 3; }
-  nav ul { order: 4;
+  nav {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+  }
+  .logo { grid-column: 1; grid-row: 1; font-size: 1.2rem; white-space: nowrap; }
+  .nav-toggle { display: inline-flex; grid-column: 2; grid-row: 1; }
+  .cta-btn { grid-column: 3; grid-row: 1; margin-left: 0; padding: 0.45rem 0.8rem; font-size: 0.9rem; white-space: nowrap; }
+  nav ul {
     display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
     flex-direction: column;
     gap: 0;
     background: var(--cream);
     border-radius: 16px;
     padding: 0.5rem 0;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
   }
   nav ul.is-open { display: flex; }
   nav ul li { width: 100%; }
