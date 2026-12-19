@@ -14,7 +14,17 @@
   <meta property="og:title" content="Pawsitive Hope Inc. | Stark County Ohio Animal Rescue">
   <meta property="og:description" content="Pawsitive Hope Inc. is a 501(c)(3) vet-run animal rescue serving Stark County and Northeast Ohio with medical care, foster-to-adopt, and special-needs pets.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=80">
+  <link rel="preload" as="image" href="images/hero-800.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-1600.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SBGFF6R65"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6SBGFF6R65');
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,8 +58,7 @@
     }
   }
   </script>
-  <!-- Google Analytics placeholder - Add GA4 Measurement ID -->
-  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script> -->
+  <!-- AI Agent Chat Widget styles hidden until /api/chat is ready.
   <style>
     /* AI Agent Chat Widget */
     #ai-chat-btn { position: fixed; bottom: 20px; right: 20px; background: #ff7a59; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 28px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000; }
@@ -63,8 +72,10 @@
     .ai-msg.bot { background: #f0f0f0; }
     .ai-msg.user { background: #ff7a59; color: white; margin-left: auto; }
   </style>
+  -->
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <nav>
       <a href="index.html" class="logo">Pawsitive <span>Hope</span></a>
@@ -88,13 +99,23 @@
     </nav>
   </header>
 
+  <main id="main-content" tabindex="-1">
   <section class="hero">
+    <picture>
+      <source type="image/webp" media="(max-width: 768px)" srcset="images/hero-800.webp">
+      <source type="image/webp" media="(max-width: 1200px)" srcset="images/hero-1200.webp">
+      <source type="image/webp" srcset="images/hero-1600.webp">
+      <img class="hero-image" src="images/hero-800.jpg" alt="" width="800" height="550" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content">
     <h1>Every Four-Legged Friend Deserves a Chance</h1>
     <p>Vet-run 501(c)(3) non-profit providing advanced medical care, fostering, and forever homes for animals who might otherwise be forgotten.</p>
     <div class="hero-buttons">
       <a href="adopt.html" class="btn btn-primary">Meet Adoptable Pets</a>
       <a href="foster.html" class="btn btn-secondary">Become a Foster</a>
       <a href="donate.html" class="btn btn-secondary">Support Our Work</a>
+    </div>
     </div>
   </section>
 
@@ -144,17 +165,20 @@
     <p style="text-align:center; margin-top:2rem;"><a href="programs.html" class="btn btn-primary">Explore All Programs</a></p>
   </section>
 
-  <section style="text-align:center;">
+  <!-- AI assistant promo hidden until /api/chat is ready.
+  <section class="ai-assistant-promo" style="text-align:center;">
     <h2>Meet Our AI Assistant</h2>
     <p class="subtitle">Ask Pawsitive Hope's AI Agent anything about adoptions, fostering, programs, or how to help. It learns and gets better the more it is used!</p>
     <p>Click the chat button in the bottom right corner to start a conversation. The agent remembers context and improves over time with every interaction.</p>
   </section>
+  -->
 
   <section style="text-align:center;">
     <h2>Ready to Make a Difference?</h2>
     <p class="subtitle">Whether you adopt, foster, volunteer, or donate — you give hope.</p>
     <a href="contact.html" class="btn btn-primary">Contact Us</a>
   </section>
+  </main>
 
   <footer>
     <p><strong>Pawsitive Hope, Inc.</strong> · 501(c)(3) Non-Profit · Stark County / Northeast Ohio</p>
@@ -167,7 +191,7 @@
     <p>&copy; 2026 Pawsitive Hope, Inc. All rights reserved.</p>
   </footer>
 
-  <!-- AI Agent Chat Widget -->
+  <!-- AI Agent Chat Widget hidden until /api/chat is ready.
   <button id="ai-chat-btn" title="Ask Pawsitive Hope AI Agent">🐾</button>
   <div id="ai-chat-window">
     <div id="ai-chat-header">
@@ -182,8 +206,10 @@
       <button id="ai-chat-send">Send</button>
     </div>
   </div>
+  -->
 
   <script src="script.js"></script>
+  <!-- AI chat widget script hidden until /api/chat is ready.
   <script>
     // Simple AI Chat Widget (connects to learning agent backend in production)
     const chatBtn = document.getElementById('ai-chat-btn');
@@ -218,5 +244,6 @@
       }, 600);
     }
   </script>
+  -->
 </body>
 </html>

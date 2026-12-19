@@ -57,6 +57,11 @@
       "permanent": true
     },
     {
+      "source": "/animals-in-medical-care/:path*/",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
       "source": "/events",
       "destination": "/contact",
       "permanent": true

@@ -7,10 +7,10 @@ Modern, pet-oriented, user-friendly redesign of pawsitivehope.org for Vercel dep
 - Clear navigation and CTAs for Adopt, Foster, Volunteer, Donate
 - Dedicated pages for programs, FAQ, contact (addresses Demore Technology Solutions review recommendations)
 - Proper meta descriptions, Open Graph, sitemap, robots.txt
-- Placeholders for Google Analytics / tracking (add your GA4 ID)
+- Google Analytics 4 (`G-6SBGFF6R65`) with conversion events for Petfinder, donations, and contact/foster/volunteer email clicks
 - FAQ section answering common questions
 - Links to existing resources (Petfinder, PayPal, wishlists, ShopRaise, etc.)
-- **Learning AI Agent Chat Widget** on homepage: Visitors can ask questions about adoptions, fostering, programs, etc. The agent is designed to learn and improve the more it is used (retains context, gets smarter over interactions). Currently a frontend placeholder ready for backend Grok bot connection.
+- **Learning AI Agent Chat Widget** markup is preserved on the homepage but hidden until `/api/chat` is ready, so visitors are not shown a non-functional placeholder.
 
 ## Demore Review Incorporation
 - Search description (meta tags)
@@ -22,8 +22,8 @@ Modern, pet-oriented, user-friendly redesign of pawsitivehope.org for Vercel dep
 ## Next Steps
 1. Vercel project is linked and will auto-deploy on pushes.
 2. Add real photos of animals from the rescue.
-3. Insert Google Analytics / Search Console verification.
-4. Connect the AI chat widget to the Pawsitive Hope AI Agent Grok bot for live learning responses.
+3. Insert Search Console verification if still needed.
+4. Connect the AI chat widget to `/api/chat` and restore the commented homepage widget when the backend is live.
 5. Customize any content with client.
 6. Additional Grok bots (Content, SEO, Analytics, Web Opt, Adoption, etc.) are set up behind the scenes.
 
