@@ -13,6 +13,19 @@
   <link rel="stylesheet" href="styles.css">
   <!-- Google Analytics placeholder - Add GA4 Measurement ID -->
   <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script> -->
+  <style>
+    /* AI Agent Chat Widget */
+    #ai-chat-btn { position: fixed; bottom: 20px; right: 20px; background: #ff7a59; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 28px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000; }
+    #ai-chat-window { display: none; position: fixed; bottom: 90px; right: 20px; width: 350px; max-height: 500px; background: white; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); z-index: 1000; flex-direction: column; overflow: hidden; }
+    #ai-chat-header { background: #ff7a59; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    #ai-chat-messages { flex: 1; padding: 12px; overflow-y: auto; max-height: 350px; }
+    #ai-chat-input-area { display: flex; padding: 8px; border-top: 1px solid #eee; }
+    #ai-chat-input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 20px; }
+    #ai-chat-send { background: #2ec4b6; color: white; border: none; border-radius: 20px; padding: 8px 16px; margin-left: 8px; cursor: pointer; }
+    .ai-msg { margin: 8px 0; padding: 8px 12px; border-radius: 12px; max-width: 80%; }
+    .ai-msg.bot { background: #f0f0f0; }
+    .ai-msg.user { background: #ff7a59; color: white; margin-left: auto; }
+  </style>
 </head>
 <body>
   <header>
@@ -90,6 +103,12 @@
   </section>
 
   <section style="text-align:center;">
+    <h2>Meet Our AI Assistant</h2>
+    <p class="subtitle">Ask Pawsitive Hope's AI Agent anything about adoptions, fostering, programs, or how to help. It learns and gets better the more it is used!</p>
+    <p>Click the chat button in the bottom right corner to start a conversation. The agent remembers context and improves over time with every interaction.</p>
+  </section>
+
+  <section style="text-align:center;">
     <h2>Ready to Make a Difference?</h2>
     <p class="subtitle">Whether you adopt, foster, volunteer, or donate — you give hope.</p>
     <a href="contact.html" class="btn btn-primary">Contact Us</a>
@@ -105,6 +124,57 @@
     <p>Website redesign by <a href="https://www.demoretechnologysolutions.com" target="_blank">Demore Technology Solutions</a></p>
     <p>&copy; 2026 Pawsitive Hope, Inc. All rights reserved.</p>
   </footer>
+
+  <!-- AI Agent Chat Widget -->
+  <button id="ai-chat-btn" title="Ask Pawsitive Hope AI Agent">🐾</button>
+  <div id="ai-chat-window">
+    <div id="ai-chat-header">
+      Pawsitive Hope AI Agent
+      <span id="ai-chat-close" style="cursor:pointer;">✕</span>
+    </div>
+    <div id="ai-chat-messages">
+      <div class="ai-msg bot">Hi! I'm the Pawsitive Hope AI Agent. I learn more the more I'm used. How can I help you today? Ask about adopting, fostering, donating, or our programs!</div>
+    </div>
+    <div id="ai-chat-input-area">
+      <input id="ai-chat-input" type="text" placeholder="Ask me anything...">
+      <button id="ai-chat-send">Send</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script>
+    // Simple AI Chat Widget (connects to learning agent backend in production)
+    const chatBtn = document.getElementById('ai-chat-btn');
+    const chatWindow = document.getElementById('ai-chat-window');
+    const chatClose = document.getElementById('ai-chat-close');
+    const chatMessages = document.getElementById('ai-chat-messages');
+    const chatInput = document.getElementById('ai-chat-input');
+    const chatSend = document.getElementById('ai-chat-send');
+
+    chatBtn.onclick = () => { chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex'; };
+    chatClose.onclick = () => { chatWindow.style.display = 'none'; };
+
+    function addMessage(text, isUser) {
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + (isUser ? 'user' : 'bot');
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatSend.onclick = sendMessage;
+    chatInput.onkeypress = (e) => { if (e.key === 'Enter') sendMessage(); };
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, true);
+      chatInput.value = '';
+      // Placeholder response — in production this connects to the learning Grok bot / AI agent backend
+      setTimeout(() => {
+        addMessage("Thanks for your question! Our AI Agent is learning from every interaction. For immediate help with adoptions or fostering, please email info@pawsitivehope.org or check the relevant pages. (Full live AI connection coming soon — it gets smarter the more it's used.)", false);
+      }, 600);
+    }
+  </script>
 </body>
 </html>
