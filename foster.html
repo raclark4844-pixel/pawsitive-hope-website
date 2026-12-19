@@ -3,15 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Foster | Pawsitive Hope Inc.</title>
-  <meta name="description" content="Become a foster for Pawsitive Hope. Help medical cases, litters, hospice animals. We are a foster-based rescue.">
+  <title>Foster a Pet | Pawsitive Hope Inc. Ohio Animal Rescue</title>
+  <meta name="description" content="Become a foster with Pawsitive Hope Inc. Help medical cases, litters, hospice animals, and community cats in Stark County and Northeast Ohio.">
+  <link rel="canonical" href="https://pawsitivehope.org/foster">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pawsitivehope.org/foster">
+  <meta property="og:title" content="Foster a Pet | Pawsitive Hope Inc. Ohio Animal Rescue">
+  <meta property="og:description" content="Become a foster with Pawsitive Hope Inc. Help medical cases, litters, hospice animals, and community cats in Stark County and Northeast Ohio.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=80">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["NonprofitOrganization", "Organization"],
+    "name": "Pawsitive Hope Inc.",
+    "url": "https://pawsitivehope.org/",
+    "email": "info@pawsitivehope.org",
+    "description": "Pawsitive Hope Inc. is a 501(c)(3) nonprofit, vet-run animal rescue serving Stark County, Ohio and Northeast Ohio. It provides advanced medical care, foster-to-adopt programs, and support for special-needs animals.",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Stark County, Ohio" },
+      { "@type": "AdministrativeArea", "name": "Northeast Ohio" }
+    ],
+    "nonprofitStatus": "Nonprofit501c3",
+    "sameAs": [
+      "https://www.facebook.com/PawsitiveHope/",
+      "https://www.instagram.com/pawsitivehopeinc/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Pawsitive Hope Inc.",
+    "url": "https://pawsitivehope.org/",
+    "description": "Official website of Pawsitive Hope Inc., a 501(c)(3) animal rescue serving Stark County and Northeast Ohio.",
+    "publisher": {
+      "@type": "NonprofitOrganization",
+      "name": "Pawsitive Hope Inc.",
+      "url": "https://pawsitivehope.org/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pawsitivehope.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Foster", "item": "https://pawsitivehope.org/foster" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">Pawsitive <span>Hope</span></div>
-      <ul>
+      <a href="index.html" class="logo">Pawsitive <span>Hope</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <ul id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="adopt.html">Adopt</a></li>
@@ -26,11 +82,11 @@
     </nav>
   </header>
   <section>
-    <h2>Become a Foster</h2>
+    <h1 class="page-heading">Become a Foster</h1>
     <p class="subtitle">We are entirely foster-based. Your temporary home saves lives and allows medical recovery.</p>
     <div style="max-width:800px; margin:0 auto; background:white; padding:2rem; border-radius:20px;">
       <p>Fostering can be short-term (recovery, litters) or longer for hospice/special needs. We provide support, supplies guidance, and medical oversight from our vet team.</p>
-      <h3 style="margin-top:1.5rem;">Types of Fostering</h3>
+      <h2 style="margin-top:1.5rem;">Types of Fostering</h2>
       <ul>
         <li>Medical recovery fosters</li>
         <li>Pregnant moms and litters (Fix-a-Family)</li>
@@ -43,5 +99,6 @@
   <footer>
     <p>Pawsitive Hope, Inc.</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
