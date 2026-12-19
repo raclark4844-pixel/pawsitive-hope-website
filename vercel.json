@@ -1,0 +1,90 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/adoptable-animals",
+      "destination": "/adopt",
+      "permanent": true
+    },
+    {
+      "source": "/adoptable-animals/",
+      "destination": "/adopt",
+      "permanent": true
+    },
+    {
+      "source": "/howtohelp",
+      "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/howtohelp/",
+      "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/volunteer/",
+      "destination": "/volunteer",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care/",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care/:path*",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/animals-in-medical-care/:path*/",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/events/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/store",
+      "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/store/",
+      "destination": "/donate",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ]
+}

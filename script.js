@@ -1,8 +1,9 @@
-// Interactions and GA4 conversion tracking for Pawsitive Hope
+// Interactions, mobile navigation, and GA4 conversion tracking for Pawsitive Hope
 (function () {
   function currentPage() {
-    const path = (window.location.pathname || '').split('/').pop() || 'index.html';
-    return path === '' ? 'index.html' : path;
+    const raw = (window.location.pathname || '').split('/').pop() || '';
+    if (!raw || raw === 'index.html') return 'index';
+    return raw.replace(/\.html$/i, '');
   }
 
   function sendEvent(name, params) {
@@ -50,12 +51,12 @@
     }
 
     if (/^mailto:/i.test(href)) {
-      if (page === 'foster.html') {
+      if (page === 'foster') {
         sendEvent('foster_interest_click', {
           link_url: href,
           transport_type: 'beacon'
         });
-      } else if (page === 'volunteer.html') {
+      } else if (page === 'volunteer') {
         sendEvent('volunteer_interest_click', {
           link_url: href,
           transport_type: 'beacon'
@@ -71,21 +72,40 @@
 
   function setupMobileNav() {
     const toggle = document.querySelector('.nav-toggle');
-    const menu = document.getElementById('site-nav');
+    const menu = document.getElementById('site-menu');
     if (!toggle || !menu) return;
 
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const setMenuOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setMenuOpen(open);
     });
 
     menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menu.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open menu');
-      });
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (toggle.contains(event.target) || menu.contains(event.target)) return;
+      setMenuOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) setMenuOpen(false);
     });
   }
 
