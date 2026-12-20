@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const ways = [
+  { icon: 'paw', tone: 'sage', title: 'Adopt', text: 'Give a healed pet their forever home.', href: '/adopt', cta: 'Meet the pets' },
+  { icon: 'foster', tone: 'warm', title: 'Foster', text: 'Open your home while a pet recovers. We cover medical care.', href: '/foster', cta: 'Start fostering' },
+  { icon: 'hands', tone: '', title: 'Volunteer', text: 'Transport, clinics, events, laundry and more.', href: '/volunteer', cta: 'Find a role' },
+  { icon: 'heart-fill', tone: 'warm', title: 'Donate', text: 'Fund surgeries, medicine and food with PayPal.', href: '/donate', cta: 'Give now' },
+  { icon: 'box', tone: 'honey', title: 'Send supplies', text: 'Ship items from our Amazon and Chewy wishlists.', href: '/donate#supplies', cta: 'See wishlists' },
+  { icon: 'megaphone', tone: 'sage', title: 'Spread the word', text: 'Follow and share our pets on Facebook and Instagram.', href: site.social.facebook, cta: 'Follow us' },
+];
+---
+<Base title="How to Help" page="how-to-help" description="All the ways to help Pawsitive Hope: adopt, foster a dog or cat, volunteer, donate, send supplies, or share our adoptable pets." breadcrumb={[{ name: 'How to help', url: '/how-to-help' }]}>
+  <PageHero eyebrow="How to help" title="Every kind of help saves a life" lede="Whether you have a spare room, a free afternoon or a few dollars, there's an animal at Pawsitive Hope it can help today." crumbs={[{ name: 'How to help', url: '/how-to-help' }]} />
+  <section class="section-tight">
+    <div class="wrap grid grid-3">
+      {ways.map((w) => (
+        <a class="card reveal" href={w.href} target={w.href.startsWith('http') ? '_blank' : undefined} rel={w.href.startsWith('http') ? 'noopener' : undefined} data-action={w.href.startsWith('http') ? 'social-facebook' : undefined}>
+          <span class:list={['card-icon', w.tone]}><Icon name={w.icon} size={28} /></span>
+          <h3>{w.title}</h3><p>{w.text}</p>
+          <span class="text-link">{w.cta} <Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="note note-sage"><strong>Ready to foster?</strong> Go straight to the application for a <a href={site.links.fosterDog} target="_blank" rel="noopener" data-action="foster-dog">dog</a> or a <a href={site.links.fosterCat} target="_blank" rel="noopener" data-action="foster-cat">cat</a>.</div>
+    </div>
+  </section>
+</Base>

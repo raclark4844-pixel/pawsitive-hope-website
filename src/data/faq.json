@@ -1,0 +1,62 @@
+[
+  {
+    "topic": "Adopting",
+    "q": "Where can I see the animals available for adoption?",
+    "a": "Every available pet is on our <a href=\"/adopt\">Adopt page</a>, where you can open a profile and apply for that animal. You can also email <a href=\"mailto:adoptions@pawsitivehope.org\">adoptions@pawsitivehope.org</a>."
+  },
+  {
+    "topic": "Adopting",
+    "q": "Do my current pets need to be up to date on vaccines?",
+    "a": "Yes. All animals leaving our care are current on vaccines and prevention and are spayed or neutered. Pets already in your home must be kept up to date as well."
+  },
+  {
+    "topic": "Adopting",
+    "q": "Can I visit to meet an animal?",
+    "a": "We are entirely foster-based, so our animals live in foster homes. Visits are by appointment only. Email <a href=\"mailto:adoptions@pawsitivehope.org\">adoptions@pawsitivehope.org</a> to arrange a meeting."
+  },
+  {
+    "topic": "Adopting",
+    "q": "Why do your listings include so much medical information?",
+    "a": "We are a vet-run rescue, and many of our animals come to us because of medical needs. We share full medical information so your family knows what care a pet may need for life."
+  },
+  {
+    "topic": "Fostering",
+    "q": "How do I become a foster?",
+    "a": "Choose the dog or cat foster application on our <a href=\"/foster\">Foster page</a>. Questions first? Email <a href=\"mailto:info@pawsitivehope.org\">info@pawsitivehope.org</a>."
+  },
+  {
+    "topic": "Fostering",
+    "q": "Do I need experience to foster?",
+    "a": "Not always. Tell us about your experience when you apply. Some placements, such as certain hospice or medical cases, ask for specific experience."
+  },
+  {
+    "topic": "Fostering",
+    "q": "How long does fostering last?",
+    "a": "It depends on the animal. Recovery and litter fosters are often short-term. Hospice and Furever Fosters can be lifelong."
+  },
+  {
+    "topic": "Programs",
+    "q": "What types of animals do you help?",
+    "a": "Mostly dogs and cats with medical needs, plus pregnant animals and litters, community cats through TNVR, and some uncommon creatures such as bunnies, chinchillas and reptiles."
+  },
+  {
+    "topic": "Programs",
+    "q": "How does Fix-a-Family work?",
+    "a": "We care for pregnant dogs or cats and their litters until weaning. The babies are vaccinated, spayed or neutered and adopted out, and the parents are fixed free of charge and returned to their owners. <a href=\"/programs/fix-a-family\">Learn more</a>."
+  },
+  {
+    "topic": "Giving",
+    "q": "Are donations tax-deductible?",
+    "a": "Pawsitive Hope, Inc. is a 501(c)(3) nonprofit. Please check with your tax advisor about your own situation."
+  },
+  {
+    "topic": "Giving",
+    "q": "Can I donate supplies instead of money?",
+    "a": "Yes. Our Amazon and Chewy wishlists ship supplies straight to the rescue. See <a href=\"/donate#supplies\">Send supplies</a>."
+  },
+  {
+    "topic": "General",
+    "q": "Where are you located?",
+    "a": "We are a foster-based rescue in the Canal Fulton / North Canton area serving Stark County and Northeast Ohio. Visits are by appointment."
+  }
+]

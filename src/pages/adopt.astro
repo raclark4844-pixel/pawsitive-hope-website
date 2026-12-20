@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ShelterluvGallery from '../components/ShelterluvGallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+import faq from '../data/faq.json';
+const qs = faq.filter((f) => f.topic === 'Adopting');
+const mail = `mailto:${site.email.adoptions}?subject=${encodeURIComponent('Adoption: [pet name]')}`;
+---
+<Base title="Adopt a Pet" page="adopt" description="Meet adoptable dogs and cats from Pawsitive Hope, a vet-run foster-based rescue in Stark County, Ohio. Open a pet's profile and apply for that pet." breadcrumb={[{ name: 'Adopt', url: '/adopt' }]}>
+  <PageHero eyebrow="Adopt" title="Find the one who's been waiting for you" lede="Every pet below lives in a loving foster home and comes with full medical information from our vet team. Open a profile to learn their story and apply for that pet." crumbs={[{ name: 'Adopt', url: '/adopt' }]}>
+    <div class="btn-row">
+      <a href="#pets" class="btn btn-primary"><Icon name="paw" size={20} /> Browse pets</a>
+      <a href="#how" class="btn btn-ghost">How adoption works</a>
+    </div>
+  </PageHero>
+
+  <section id="pets" class="section-tight" aria-labelledby="pets-h">
+    <div class="wrap">
+      <h2 id="pets-h" class="visually-hidden">Available pets</h2>
+      <div class="pets-band"><ShelterluvGallery /></div>
+    </div>
+  </section>
+
+  <section id="how" class="section" aria-labelledby="how-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">Four steps to bringing them home</h2>
+        <p class="muted" style="margin-top:1rem">We're thorough because many of our animals have medical needs, and we want every match to last a lifetime.</p>
+        <div class="note" style="margin-top:1.5rem">
+          <strong>Send your current pets' vet records</strong> to <a href={mail} data-action="adopt-email">{site.email.adoptions}</a> with the name of the pet you'd like to adopt in the subject line.
+        </div>
+      </div>
+      <ol class="steps">
+        <li><strong>Open a pet's profile and apply</strong><p>Read their description and medical notes carefully, then apply for that pet.</p></li>
+        <li><strong>Email your vet records</strong><p>Send your current pets' records to {site.email.adoptions} with the pet's name in the subject line.</p></li>
+        <li><strong>Give your vet a heads-up</strong><p>Let your veterinarian know we may call them for a reference.</p></li>
+        <li><strong>Meet and go home</strong><p>We review everything, then arrange a meeting with the foster family by appointment.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-sand" aria-labelledby="expect-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">What to expect</p><h2 id="expect-h">Every pet leaves our care ready for life with you</h2></div>
+      <div class="grid grid-3">
+        <div class="card"><span class="card-icon sage"><Icon name="check" size={28} /></span><h3>Healthy start</h3><p>Current on vaccines and heartworm, worm and flea prevention, and spayed or neutered.</p></div>
+        <div class="card"><span class="card-icon"><Icon name="stethoscope" size={28} /></span><h3>Full medical picture</h3><p>As a vet-run rescue we share every medical detail, so you know what care your pet may need.</p></div>
+        <div class="card"><span class="card-icon warm"><Icon name="home" size={28} /></span><h3>Your pets matter too</h3><p>Pets already in your home must be up to date on vaccines, prevention and spay/neuter.</p></div>
+      </div>
+      <p class="note note-sage" style="margin-top:2rem">Interested in a bunny, chinchilla or reptile? We help uncommon rescue creatures too. <a href={mail} data-action="adopt-email">Ask us about them</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="narrow">
+      <h2 id="faq-h">Adoption questions</h2>
+      <div class="faq" style="margin-top:1.5rem">
+        {qs.map((f) => <details><summary>{f.q}</summary><div class="answer" set:html={f.a} /></details>)}
+      </div>
+      <p style="margin-top:1.5rem">Still wondering? <a href={mail} data-action="adopt-email">Email our adoption team</a>.</p>
+    </div>
+  </section>
+  <CtaBand title="Not ready to adopt?" text="Fostering gives a pet everything adoption does — for as long as they need it — and we cover the medical care." />
+</Base>

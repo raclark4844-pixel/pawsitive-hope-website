@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { programs } from '../../lib/content';
+const progs = await programs();
+const tone: Record<string, string> = { stethoscope: '', family: 'warm', cat: 'sage', heart: 'warm', home: 'honey', bunny: 'sage' };
+---
+<Base title="Programs" page="programs" description="Pawsitive Hope programs: advanced medical cases, Fix-a-Family, TNVR community cat care, low-income spay/neuter, hospice Furever Fosters, and uncommon rescue creatures." breadcrumb={[{ name: 'Programs', url: '/programs' }]}>
+  <PageHero eyebrow="Programs" title="A rescue with many parts" lede="Rescue medicine, family support and community care. Each program reaches animals that would otherwise be forgotten." crumbs={[{ name: 'Programs', url: '/programs' }]} />
+  <section class="section-tight">
+    <div class="wrap grid grid-3">
+      {progs.map((p) => (
+        <a href={`/programs/${p.id}`} class="card reveal">
+          <span class:list={['card-icon', tone[p.data.icon]]}><Icon name={p.data.icon} size={28} /></span>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.summary}</p>
+          <span class="text-link">Learn more <Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Support a program you care about" text="Every gift funds care across all of our programs, from surgeries to spay/neuter clinics." />
+</Base>

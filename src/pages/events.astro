@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CatDog from '../components/CatDog.astro';
+import EventCard from '../components/EventCard.astro';
+import site from '../data/site.json';
+import { upcomingEvents } from '../lib/content';
+const events = await upcomingEvents();
+const schema = events.map((e) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: e.data.title,
+  startDate: e.data.date.toISOString().slice(0, 10),
+  ...(e.data.endDate ? { endDate: e.data.endDate.toISOString().slice(0, 10) } : {}),
+  location: { '@type': 'Place', name: e.data.location, address: e.data.location },
+  description: e.data.summary,
+  organizer: { '@type': 'NonprofitOrganization', name: site.name, url: site.url },
+}));
+---
+<Base title="Events" page="events" description="Adoption events and fundraisers from Pawsitive Hope, a vet-run animal rescue in Stark County, Ohio." breadcrumb={[{ name: 'Events', url: '/events' }]} schema={schema}>
+  <PageHero eyebrow="Events" title="Adoption days & fundraisers" lede="Meet adoptable pets, talk with our fosters and vet team, and help raise money for medical care." crumbs={[{ name: 'Events', url: '/events' }]} />
+  <section class="section-tight">
+    <div class="wrap">
+      {events.length > 0 ? (
+        <div class="grid" style="gap:1rem">{events.map((e) => <EventCard event={e} />)}</div>
+      ) : (
+        <div class="empty">
+          <CatDog class="illus" />
+          <h2 style="font-size:1.6rem">No events on the calendar right now</h2>
+          <p class="muted" style="max-width:48ch">New adoption days and fundraisers are announced on Facebook first. Follow along so you don't miss the next one.</p>
+          <a class="btn btn-primary" href={site.social.facebook} target="_blank" rel="noopener" data-action="social-facebook"><Icon name="facebook" size={20} /> Follow on Facebook</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

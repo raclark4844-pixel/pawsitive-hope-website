@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+import team from '../assets/team-cat-dog.jpeg';
+---
+<Base title="About Us" page="about" description="Pawsitive Hope Inc. is a vet-run, foster-based 501(c)(3) animal rescue founded in 2009 by Dr. Stacy Bridges, DVM, serving Stark County and Northeast Ohio." breadcrumb={[{ name: 'About', url: '/about' }]}>
+  <PageHero eyebrow="About us" title="Rescue medicine, with heart" lede="Pawsitive Hope is an animal rescue with many parts: we take in animals with medical needs, care for animals from other rescues, and help families and communities keep pets healthy." crumbs={[{ name: 'About', url: '/about' }]} />
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="photo-card" style="max-width:480px;justify-self:center">
+        <Image src={team} widths={[400, 800]} sizes="(max-width: 860px) 90vw, 480px" alt="Dr. Stacy Bridges and a team member holding a rescue cat and dog" loading="lazy" />
+      </div>
+      <div class="prose">
+        <p class="eyebrow">Our founder</p>
+        <h2 style="margin-top:0">Stacy Bridges, DVM</h2>
+        <p>Dr. Bridges graduated from The Ohio State University in 2007 and founded Pawsitive Hope in {site.founded} to give shelter animals the extra veterinary care they needed. She has donated her time and expertise ever since, caring for rescue animals and helping adopters understand their medical needs. She also serves on the board of <a href={site.links.pawsitiveOhio} target="_blank" rel="noopener">Pawsitive Ohio</a>.</p>
+        <p>We believe caring for animals is about education, outreach and compassion — not just medicine. Rescue medicine should match the standard of care for owned pets whenever possible.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-sand" aria-labelledby="mission-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Our mission</p><h2 id="mission-h">Three promises we keep</h2></div>
+      <div class="grid grid-3">
+        <div class="card"><span class="card-icon"><Icon name="stethoscope" size={28} /></span><h3>Diagnose and treat</h3><p>Give every animal real medical care, and share full medical information with adopters.</p></div>
+        <div class="card"><span class="card-icon warm"><Icon name="megaphone" size={28} /></span><h3>Educate</h3><p>Teach our community about overpopulation and the benefits of spay and neuter.</p></div>
+        <div class="card"><span class="card-icon sage"><Icon name="home" size={28} /></span><h3>Find the right home</h3><p>Match advanced and special-needs animals with families ready to love them.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="narrow prose">
+      <h2>What we do</h2>
+      <ul>
+        <li>Take in animals with medical issues from shelters and owner surrenders.</li>
+        <li>Provide medical and surgical care to animals from other rescues.</li>
+        <li>Help low-income families spay and neuter their pets, and run <a href="/programs/fix-a-family">Fix-a-Family</a>.</li>
+        <li>Care for community cats through <a href="/programs/tnvr-community-cats">TNVR</a> and comfort seniors through <a href="/programs/furever-foster-hospice">Furever Fosters</a>.</li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

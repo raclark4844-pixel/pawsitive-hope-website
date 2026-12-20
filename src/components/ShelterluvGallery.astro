@@ -1,0 +1,50 @@
+---
+// Live adoptable-pets gallery from Shelterluv (same account the current site uses).
+// If the embed fails or is blocked, visitors still get Petfinder and an adoption email.
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+interface Props { id?: string }
+const { id = 'shelterluv_wrap_ph' } = Astro.props;
+---
+<div class="shelterluv" data-action="adopt-gallery">
+  <div id={id}></div>
+  <div class="shelterluv-status" data-sl-loading>
+    <div class="loader-paws" aria-hidden="true"><Icon name="paw" /><Icon name="paw" /><Icon name="paw" /></div>
+    <p>Fetching our adoptable pets…</p>
+  </div>
+  <div class="shelterluv-status" data-sl-fallback hidden>
+    <p><strong>We couldn't load the pet gallery right now.</strong><br />You can still see every available pet on Petfinder, or email our adoption team.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href={site.links.petfinder} target="_blank" rel="noopener" data-action="adopt-petfinder">See pets on Petfinder <Icon name="external" size={18} /></a>
+      <a class="btn btn-ghost" href={`mailto:${site.email.adoptions}`} data-action="adopt-email">Email adoptions</a>
+    </div>
+  </div>
+  <p class="shelterluv-credit">Pet listings powered by Shelterluv. Prefer Petfinder? <a href={site.links.petfinder} target="_blank" rel="noopener" data-action="adopt-petfinder">View our Petfinder page</a>.</p>
+</div>
+<script is:inline src={`${site.links.shelterluvDomain}/misc/shelterluv_embed.js`}></script>
+<script is:inline define:vars={{ id, gid: site.links.shelterluvGid, domain: site.links.shelterluvDomain }}>
+  (function () {
+    var wrap = document.getElementById(id);
+    var root = wrap.parentElement;
+    var loading = root.querySelector('[data-sl-loading]');
+    var fallback = root.querySelector('[data-sl-fallback]');
+    function fail() { loading.hidden = true; fallback.hidden = false; }
+    try {
+      if (typeof EmbedAvailablePets !== 'function') return fail();
+      EmbedAvailablePets(id, gid, [], 1, domain, '', 2);
+    } catch (e) { return fail(); }
+    var done = function () { return wrap.querySelector('iframe') && wrap.offsetHeight > 60; };
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (done()) { loading.hidden = true; clearInterval(t); }
+      else if (tries > 24) { clearInterval(t); fail(); }
+    }, 500);
+    // Count a profile open when the visitor interacts with the gallery frame.
+    window.addEventListener('blur', function () {
+      if (document.activeElement && wrap.contains(document.activeElement) && window.gtag) {
+        window.gtag('event', 'pet_profile_open', { action_id: 'adopt-gallery', page_id: document.body.dataset.page });
+      }
+    });
+  })();
+</script>

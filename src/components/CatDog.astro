@@ -1,0 +1,32 @@
+---
+// Brand illustration: a cat and dog leaning together under a heart. Used where no approved photo exists.
+interface Props { class?: string; title?: string }
+const { class: cls, title } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 320 260" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+  <circle cx="165" cy="140" r="112" fill="#FFE3A3"/>
+  <g class="catdog-dog">
+    <ellipse cx="196" cy="150" rx="74" ry="68" fill="#F4A15C"/>
+    <ellipse cx="128" cy="140" rx="22" ry="52" fill="#9A4A1F" transform="rotate(12 128 140)"/>
+    <ellipse cx="268" cy="140" rx="22" ry="52" fill="#9A4A1F" transform="rotate(-12 268 140)"/>
+    <ellipse cx="200" cy="178" rx="38" ry="30" fill="#FFF4E6"/>
+    <circle cx="178" cy="132" r="7" fill="#2B1638"/>
+    <circle cx="224" cy="132" r="7" fill="#2B1638"/>
+    <ellipse cx="200" cy="160" rx="14" ry="10" fill="#2B1638"/>
+    <path d="M192 182 q8 22 16 0" fill="#F26D6D"/>
+  </g>
+  <g class="catdog-cat">
+    <path d="M48 112 L60 44 L104 88 Z" fill="#4A2170"/>
+    <path d="M176 112 L164 44 L120 88 Z" fill="#4A2170"/>
+    <path d="M62 94 L66 62 L90 86 Z" fill="#F7A8B8"/>
+    <path d="M162 94 L158 62 L134 86 Z" fill="#F7A8B8"/>
+    <ellipse cx="112" cy="160" rx="78" ry="70" fill="#5E2B8F"/>
+    <ellipse cx="84" cy="148" rx="11" ry="14" fill="#FFD166"/>
+    <ellipse cx="140" cy="148" rx="11" ry="14" fill="#FFD166"/>
+    <ellipse cx="84" cy="150" rx="4" ry="9" fill="#2B1638"/>
+    <ellipse cx="140" cy="150" rx="4" ry="9" fill="#2B1638"/>
+    <path d="M104 172 h16 l-8 9 z" fill="#F7A8B8"/>
+    <path d="M36 170 l46 6 M36 186 l46 -2 M188 170 l-46 6 M188 186 l-46 -2" stroke="#E9D8F4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path class="catdog-heart" d="M160 46 c-12 -16 -36 -4 -24 16 l24 22 l24 -22 c12 -20 -12 -32 -24 -16z" fill="#F26522"/>
+</svg>

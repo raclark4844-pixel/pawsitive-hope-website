@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CatDog from '../components/CatDog.astro';
+import site from '../data/site.json';
+import { publishedStories, fmtLong } from '../lib/content';
+const all = await publishedStories();
+const withContent = await Promise.all(all.map(async (s) => ({ s, Content: (await render(s)).Content })));
+const happy = withContent.filter((x) => x.s.data.kind !== 'memorial');
+const memorial = withContent.filter((x) => x.s.data.kind === 'memorial');
+---
+<Base title="Stories" page="stories" description="Recovery and adoption stories from Pawsitive Hope, plus a memorial for the animals who crossed the Rainbow Bridge in our care." breadcrumb={[{ name: 'Stories', url: '/stories' }]}>
+  <PageHero eyebrow="Stories" title="From patient to family member" lede="The animals we care for, the fosters who carried them through, and the families who took them home." crumbs={[{ name: 'Stories', url: '/stories' }]} />
+  <section class="section-tight">
+    <div class="wrap">
+      {happy.length > 0 ? (
+        <div class="grid grid-2">
+          {happy.map(({ s, Content }) => (
+            <article id={s.id} class="card story-card">
+              {s.data.photo && <img src={s.data.photo} alt={s.data.photoAlt ?? ''} loading="lazy" />}
+              <span class="tag">{s.data.kind === 'adopted' ? 'Adopted' : 'Recovery'}</span>
+              <h2 style="font-size:1.6rem">{s.data.name}</h2>
+              <p class="muted" style="font-size:.9rem">{fmtLong(s.data.date)}</p>
+              <div class="prose" style="font-size:1rem"><Content /></div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty">
+          <CatDog class="illus" />
+          <h2 style="font-size:1.6rem">Stories are on their way</h2>
+          <p class="muted" style="max-width:50ch">We share updates on our patients and alumni on Facebook every week. Adopted a Pawsitive Hope pet? We'd love a photo and an update.</p>
+          <div class="btn-row" style="justify-content:center">
+            <a class="btn btn-primary" href={site.social.facebook} target="_blank" rel="noopener" data-action="social-facebook"><Icon name="facebook" size={20} /> See updates</a>
+            <a class="btn btn-ghost" href={`mailto:${site.email.general}?subject=${encodeURIComponent('Alumni update')}`} data-action="contact-email">Share your story</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+  <section id="rainbow-bridge" class="section section-sand" aria-labelledby="rb-h">
+    <div class="narrow" style="text-align:center">
+      <p class="eyebrow"><Icon name="heart" size={16} /> In loving memory</p>
+      <h2 id="rb-h">Crossing the Rainbow Bridge</h2>
+      <p class="muted" style="margin-top:1rem">Some of the animals we care for come to us too sick to recover. They spend their last days warm, cared for and loved. We remember every one of them.</p>
+      {memorial.length > 0 && (
+        <div class="grid grid-2" style="margin-top:2rem;text-align:left">
+          {memorial.map(({ s, Content }) => (
+            <article id={s.id} class="card story-card">
+              {s.data.photo && <img src={s.data.photo} alt={s.data.photoAlt ?? ''} loading="lazy" />}
+              <span class="tag memorial">Forever loved</span>
+              <h3>{s.data.name}</h3>
+              <div class="prose" style="font-size:1rem"><Content /></div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

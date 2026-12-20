@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const L = site.links;
+---
+<Base title="Donate" page="donate" description="Donate to Pawsitive Hope, a vet-run 501(c)(3) animal rescue in Stark County, Ohio. Give with PayPal, send supplies from our Amazon and Chewy wishlists, or shop to support." breadcrumb={[{ name: 'Donate', url: '/donate' }]}>
+  <PageHero eyebrow="Donate" title="Your gift becomes medicine, meals and a soft bed" lede="Pawsitive Hope takes in the animals who need the most care. Gifts pay for surgeries, medication, food and supplies for pets recovering in foster homes." crumbs={[{ name: 'Donate', url: '/donate' }]} />
+
+  <section class="section-tight" aria-labelledby="give-h">
+    <div class="wrap">
+      <div class="card card-feature" style="padding:clamp(1.75rem,4vw,3rem)">
+        <span class="card-icon"><Icon name="heart-fill" size={28} /></span>
+        <h2 id="give-h" style="color:#fff">Give a gift</h2>
+        <p style="font-size:1.12rem;max-width:56ch">The fastest way to help. Your donation goes to Pawsitive Hope, Inc. through PayPal, where you can give with a PayPal account or a card.</p>
+        <div class="btn-row">
+          <a href={L.paypal} class="btn btn-warm" target="_blank" rel="noopener" data-action="donate-paypal"><Icon name="heart-fill" size={20} /> Donate with PayPal</a>
+        </div>
+        <p style="font-size:.92rem">Pawsitive Hope, Inc. is a {site.nonprofit}. Please check with your tax advisor about deductibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="supplies" class="section-tight" aria-labelledby="sup-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Send supplies</p><h2 id="sup-h">Ship what our fosters need</h2><p>Pick something from a wishlist and it ships straight to the rescue.</p></div>
+      <div class="grid grid-3">
+        <article class="card"><span class="card-icon warm"><Icon name="box" size={28} /></span><h3>Amazon wishlist</h3><p>Food, beds, medical supplies and everyday essentials.</p><a class="btn btn-primary" href={L.amazonWishlist} target="_blank" rel="noopener" data-action="supplies-amazon">Open Amazon list <Icon name="external" size={18} /></a></article>
+        <article class="card"><span class="card-icon honey"><Icon name="sparkle" size={28} /></span><h3>Toys & enrichment</h3><p>Toys and comfort items that help recovering pets feel at home.</p><a class="btn btn-primary" href={L.amazonToys} target="_blank" rel="noopener" data-action="supplies-amazon-toys">Open toys list <Icon name="external" size={18} /></a></article>
+        <article class="card"><span class="card-icon sage"><Icon name="paw" size={28} /></span><h3>Chewy wishlist</h3><p>Pet food, litter, treats and supplies from Chewy.</p><a class="btn btn-primary" href={L.chewyWishlist} target="_blank" rel="noopener" data-action="supplies-chewy">Open Chewy list <Icon name="external" size={18} /></a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="section section-sand" aria-labelledby="shop-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Shop & support</p><h2 id="shop-h">Help while you shop</h2></div>
+      <div class="grid grid-3">
+        <article class="card"><span class="card-icon"><Icon name="bag" size={28} /></span><h3>ShopRaise</h3><p>Shop your favorite stores through ShopRaise and a share supports the rescue, at no extra cost to you.</p><a class="text-link" href={L.shopraise} target="_blank" rel="noopener" data-action="shop-shopraise">Support with ShopRaise <Icon name="arrow" size={18} /></a></article>
+        <article class="card"><span class="card-icon warm"><Icon name="heart" size={28} /></span><h3>Rescue gear</h3><p>Wear your support. Shirts and sweatshirts help fund our Fix-a-Family program.</p><a class="text-link" href={L.bonfire} target="_blank" rel="noopener" data-action="shop-bonfire">Shop the gear <Icon name="arrow" size={18} /></a></article>
+        <article class="card"><span class="card-icon sage"><Icon name="car" size={28} /></span><h3>Ohio Pet Fund plates</h3><p>Pet license plates fund spay/neuter and education across Ohio. Call 1-800-589-TAGS or order online.</p><a class="text-link" href={L.ohioPetFund} target="_blank" rel="noopener" data-action="shop-plates">Visit OPlates.com <Icon name="arrow" size={18} /></a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="narrow" style="text-align:center">
+      <h2>Other ways to give</h2>
+      <p class="muted" style="margin-top:.75rem">Time can be as valuable as money. <a href="/volunteer">Volunteer</a>, <a href="/foster">foster</a>, or <a href={`mailto:${site.email.general}?subject=${encodeURIComponent('Donation question')}`} data-action="contact-email">ask us</a> about in-kind gifts and sponsorships.</p>
+    </div>
+  </section>
+</Base>

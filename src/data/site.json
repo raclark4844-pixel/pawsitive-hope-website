@@ -1,0 +1,41 @@
+{
+  "$comment": "Single source of truth for organization details and outbound links. Bots and editors change values here, never in page templates. See docs/BOT-HANDOFF.md.",
+  "name": "Pawsitive Hope Inc.",
+  "shortName": "Pawsitive Hope",
+  "url": "https://pawsitivehope.org",
+  "tagline": "Care comes first. Home comes next.",
+  "description": "Pawsitive Hope Inc. is a vet-run 501(c)(3) animal rescue in Stark County, Ohio. We give cats and dogs with medical needs veterinary care, loving foster homes and a real chance at a family.",
+  "founded": 2009,
+  "area": "Stark County & Northeast Ohio",
+  "locality": "Canal Fulton / North Canton, Ohio",
+  "nonprofit": "501(c)(3) nonprofit",
+  "email": {
+    "general": "info@pawsitivehope.org",
+    "adoptions": "adoptions@pawsitivehope.org"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/PawsitiveHope/",
+    "instagram": "https://www.instagram.com/pawsitivehopeinc/"
+  },
+  "links": {
+    "shelterluvGid": 35222,
+    "shelterluvDomain": "https://new.shelterluv.com",
+    "petfinder": "https://www.petfinder.com/member/us/oh/north-canton/pawsitive-hope-inc-oh1260/",
+    "fosterDog": "https://www.shelterluv.com/matchme/foster/PHI/Dog",
+    "fosterCat": "https://www.shelterluv.com/matchme/foster/PHI/Cat",
+    "paypal": "https://paypal.me/pawsitivehope",
+    "amazonWishlist": "https://www.amazon.com/hz/wishlist/ls/AEKTXAYWJQ18",
+    "amazonToys": "https://www.amazon.com/hz/wishlist/ls/2ZVRMUO1H3MUK",
+    "chewyWishlist": "https://www.chewy.com/g/pawsitive-hope-inc_b109925907",
+    "shopraise": "https://shopraise.com/support/pawsitivehope",
+    "bonfire": "https://www.bonfire.com/store/get-your-gear/",
+    "ohioPetFund": "https://www.oplates.com/",
+    "pawsitiveOhio": "https://www.pawsitiveohio.org"
+  },
+  "analytics": {
+    "ga4": "G-6SBGFF6R65"
+  },
+  "features": {
+    "chat": false
+  }
+}

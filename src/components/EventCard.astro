@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { fmtMonth, fmtDay, fmtLong } from '../lib/content';
+const { event } = Astro.props;
+const e = event.data;
+---
+<article class="card event">
+  <div class="event-date" aria-hidden="true"><span class="m">{fmtMonth(e.date)}</span><span class="d">{fmtDay(e.date)}</span></div>
+  <div>
+    <h3>{e.title}</h3>
+    <div class="event-meta">
+      <span><Icon name="calendar" size={18} /> <time datetime={e.date.toISOString().slice(0, 10)}>{fmtLong(e.date)}</time>{e.time && `, ${e.time}`}</span>
+      <span><Icon name="pin" size={18} /> {e.location}</span>
+    </div>
+    <p style="margin-top:.6rem">{e.summary}</p>
+    {e.link && <a class="text-link" href={e.link} target="_blank" rel="noopener" style="margin-top:.5rem">Event details <Icon name="arrow" size={18} /></a>}
+  </div>
+</article>

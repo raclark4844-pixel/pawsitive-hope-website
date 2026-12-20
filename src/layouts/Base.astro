@@ -1,0 +1,222 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/nunito';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  page: string; // registry page id
+  image?: string;
+  breadcrumb?: { name: string; url: string }[];
+  schema?: Record<string, unknown>[];
+}
+const { title, description, page, image, breadcrumb = [], schema = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(image ?? '/og-image.jpg', site.url).href;
+const fullTitle = page === 'home' ? `${site.name} | Vet-Run Animal Rescue in Stark County, Ohio` : `${title} | ${site.shortName}`;
+
+const primaryNav = [
+  { href: '/adopt', label: 'Adopt', id: 'adopt' },
+  { href: '/foster', label: 'Foster', id: 'foster' },
+  { href: '/volunteer', label: 'Volunteer', id: 'volunteer' },
+  { href: '/programs', label: 'Programs', id: 'programs' },
+  { href: '/stories', label: 'Stories', id: 'stories' },
+  { href: '/events', label: 'Events', id: 'events' },
+  { href: '/about', label: 'About', id: 'about' },
+];
+const mobileBar = [
+  { href: '/', label: 'Home', icon: 'home', id: 'home' },
+  { href: '/adopt', label: 'Adopt', icon: 'paw', id: 'adopt' },
+  { href: '/foster', label: 'Foster', icon: 'foster', id: 'foster' },
+  { href: '/donate', label: 'Donate', icon: 'heart-fill', id: 'donate' },
+];
+const moreLinks = [
+  { href: '/volunteer', label: 'Volunteer', icon: 'hands' },
+  { href: '/how-to-help', label: 'All ways to help', icon: 'sparkle' },
+  { href: '/programs', label: 'Programs', icon: 'stethoscope' },
+  { href: '/events', label: 'Events', icon: 'calendar' },
+  { href: '/stories', label: 'Stories', icon: 'heart' },
+  { href: '/about', label: 'About us', icon: 'paw' },
+  { href: '/faq', label: 'FAQ', icon: 'more' },
+  { href: '/contact', label: 'Contact', icon: 'mail' },
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const moreIsCurrent = !mobileBar.some((l) => isCurrent(l.href));
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NonprofitOrganization',
+  name: site.name,
+  url: site.url + '/',
+  logo: site.url + '/logo.png',
+  email: site.email.general,
+  description: site.description,
+  foundingDate: String(site.founded),
+  nonprofitStatus: 'Nonprofit501c3',
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Stark County, Ohio' },
+    { '@type': 'AdministrativeArea', name: 'Northeast Ohio' },
+  ],
+  sameAs: [site.social.facebook, site.social.instagram],
+};
+const crumbs = breadcrumb.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', url: '/' }, ...breadcrumb].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.url, site.url).href,
+      })),
+    }
+  : null;
+const ldBlocks = [org, crumbs, ...schema].filter(Boolean);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#5E2B8F" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="page-id" content={page} />
+  {ldBlocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+  <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4}`}></script>
+  <script is:inline define:vars={{ ga: site.analytics.ga4 }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', ga);
+  </script>
+</head>
+<body data-page={page}>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand" aria-label={`${site.shortName} home`}>
+        <img src="/logo.png" alt="" width="118" height="66" />
+      </a>
+      <nav class="desktop-nav" aria-label="Main">
+        <ul>
+          {primaryNav.map((l) => (
+            <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a href="/donate" class="btn btn-donate" data-action="nav-donate">
+        <Icon name="heart-fill" size={18} /> Donate
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a href="/" class="brand brand-footer">
+          <img src="/logo.png" alt="" width="102" height="57" loading="lazy" />
+          <span class="brand-text">Pawsitive <b>Hope</b></span>
+        </a>
+        <p>A vet-run, foster-based {site.nonprofit} caring for cats and dogs with medical needs across {site.area} since {site.founded}.</p>
+        <div class="social">
+          <a href={site.social.facebook} data-action="social-facebook" rel="noopener" target="_blank"><Icon name="facebook" label="Facebook" /></a>
+          <a href={site.social.instagram} data-action="social-instagram" rel="noopener" target="_blank"><Icon name="instagram" label="Instagram" /></a>
+          <a href={`mailto:${site.email.general}`} data-action="contact-email"><Icon name="mail" label="Email us" /></a>
+        </div>
+      </div>
+      <nav aria-label="Get involved">
+        <h2>Get involved</h2>
+        <ul>
+          <li><a href="/adopt">Adopt a pet</a></li>
+          <li><a href="/foster">Foster</a></li>
+          <li><a href="/volunteer">Volunteer</a></li>
+          <li><a href="/donate">Donate</a></li>
+          <li><a href="/how-to-help">All ways to help</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Learn more">
+        <h2>Learn more</h2>
+        <ul>
+          <li><a href="/programs">Programs</a></li>
+          <li><a href="/stories">Stories</a></li>
+          <li><a href="/events">Events</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Say hello</h2>
+        <p><a href={`mailto:${site.email.general}`} data-action="contact-email">{site.email.general}</a></p>
+        <p><a href={`mailto:${site.email.adoptions}`} data-action="adopt-email">{site.email.adoptions}</a></p>
+        <p class="muted">{site.locality}<br />Visits by appointment only</p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; {new Date().getFullYear()} Pawsitive Hope, Inc. · {site.nonprofit}</p>
+      <p>Website by <a href="https://www.demoretechnologysolutions.com" rel="noopener" target="_blank">Demore Technology Solutions</a></p>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Quick">
+    <ul>
+      {mobileBar.map((l) => (
+        <li>
+          <a href={l.href} data-action="mobile-nav" data-label={l.label} aria-current={isCurrent(l.href) ? 'page' : undefined} class:list={[{ donate: l.id === 'donate' }]}>
+            <Icon name={l.icon} />
+            <span>{l.label}</span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <button type="button" class="more-btn" aria-haspopup="dialog" aria-controls="more-sheet" data-action="mobile-nav" data-label="More" aria-current={moreIsCurrent ? 'page' : undefined}>
+          <Icon name="more" />
+          <span>More</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <dialog id="more-sheet" class="more-sheet" aria-labelledby="more-title">
+    <div class="sheet-head">
+      <h2 id="more-title">More from Pawsitive Hope</h2>
+      <button type="button" class="sheet-close" data-close>
+        <Icon name="close" /> <span>Close</span>
+      </button>
+    </div>
+    <ul>
+      {moreLinks.map((l) => (
+        <li>
+          <a href={l.href} data-action="mobile-nav" data-label={l.label} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+            <Icon name={l.icon} /> {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </dialog>
+
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

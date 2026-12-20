@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string }
+const { title = 'Every pet here is one kind act away from home.', text = 'Foster, volunteer, send supplies or give. Whatever you can offer, there is an animal it helps today.' } = Astro.props;
+---
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <span class="paw-bg" aria-hidden="true"><Icon name="paw" size={220} /></span>
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a href="/donate" class="btn btn-warm" data-action="nav-donate"><Icon name="heart-fill" size={18} /> Donate</a>
+        <a href="/how-to-help" class="btn btn-light">Ways to help</a>
+      </div>
+    </div>
+  </div>
+</section>

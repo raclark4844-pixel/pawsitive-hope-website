@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+const body = 'Hi Pawsitive Hope! I would like to volunteer.\n\nHow I would like to help:\nMy availability:\nSkills or experience:\n';
+const mail = `mailto:${site.email.general}?subject=${encodeURIComponent('Volunteering')}&body=${encodeURIComponent(body)}`;
+const roles = [
+  { icon: 'calendar', title: 'Events', text: 'Help at adoption days and fundraisers.' },
+  { icon: 'car', title: 'Animal transport', text: 'Drive pets to appointments, foster homes or events.' },
+  { icon: 'stethoscope', title: 'Clinic assistance', text: 'Support community spay/neuter, rabies and vaccine clinics.' },
+  { icon: 'foster', title: 'Foster support', text: 'Drop off supplies, run errands or give fosters a break.' },
+  { icon: 'megaphone', title: 'Social media', text: 'Share adoptable pets, foster needs and updates.' },
+  { icon: 'sparkle', title: 'Fundraising', text: 'Help plan and run fundraising events and campaigns.' },
+  { icon: 'box', title: 'Laundry & care', text: 'Wash bedding and towels so our team has more time for medicine.' },
+  { icon: 'mail', title: 'Admin support', text: 'Help with paperwork, lists and coordination.' },
+];
+---
+<Base title="Volunteer" page="volunteer" description="Volunteer with Pawsitive Hope in Stark County, Ohio: events, animal transport, spay/neuter clinics, foster support, laundry, social media and admin help." breadcrumb={[{ name: 'Volunteer', url: '/volunteer' }]}>
+  <PageHero eyebrow="Volunteer" title="A few hours from you, more medicine for them" lede="Every task a volunteer takes on gives our veterinary team more time for the animals who need it. No experience needed — we'll find a role that fits you." crumbs={[{ name: 'Volunteer', url: '/volunteer' }]}>
+    <div class="btn-row">
+      <a href={mail} class="btn btn-primary" data-action="volunteer-email"><Icon name="mail" size={20} /> Ask about volunteering</a>
+    </div>
+    <p class="muted" style="margin-top:.9rem;font-size:.95rem">No email app? Write to <strong>{site.email.general}</strong> with your availability and how you'd like to help.</p>
+  </PageHero>
+  <section class="section-tight" aria-labelledby="roles-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Ways to help</p><h2 id="roles-h">Pick what you love</h2></div>
+      <div class="grid grid-4">
+        {roles.map((r, i) => (
+          <article class="card reveal">
+            <span class:list={['card-icon', ['', 'warm', 'sage', 'honey'][i % 4]]}><Icon name={r.icon} size={28} /></span>
+            <h3>{r.title}</h3><p>{r.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="other-h">
+    <div class="narrow">
+      <h2 id="other-h">Can't volunteer in person?</h2>
+      <ul class="checklist" style="font-size:1.08rem">
+        <li><Icon name="check" size={22} /><span>Send supplies or give through our <a href="/donate">Donate page</a>.</span></li>
+        <li><Icon name="check" size={22} /><span>Follow us on <a href={site.social.facebook} target="_blank" rel="noopener" data-action="social-facebook">Facebook</a> and <a href={site.social.instagram} target="_blank" rel="noopener" data-action="social-instagram">Instagram</a> and share our adoptable pets.</span></li>
+        <li><Icon name="check" size={22} /><span>Consider <a href="/foster">fostering</a> — it's the most direct way to save a life.</span></li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

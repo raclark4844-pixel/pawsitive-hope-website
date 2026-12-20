@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import CatDog from '../components/CatDog.astro';
+---
+<Base title="Page not found" page="404" description="This page wandered off.">
+  <section class="section">
+    <div class="narrow empty">
+      <CatDog class="illus" />
+      <h1 style="font-size:2.2rem">This page wandered off</h1>
+      <p class="muted">The page may have moved when we refreshed our site. Try one of these instead.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="/adopt">Meet the pets</a>
+        <a class="btn btn-ghost" href="/">Go home</a>
+      </div>
+    </div>
+  </section>
+</Base>

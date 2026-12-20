@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { programs } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await programs();
+  return all.map((p) => ({ params: { slug: p.id }, props: { program: p, others: all.filter((o) => o.id !== p.id) } }));
+}
+const { program, others } = Astro.props;
+const { Content } = await render(program);
+const d = program.data;
+const crumbs = [{ name: 'Programs', url: '/programs' }, { name: d.title, url: `/programs/${program.id}` }];
+---
+<Base title={d.title} page={`program-${program.id}`} description={`${d.title}: ${d.summary} A Pawsitive Hope program serving Stark County and Northeast Ohio.`} breadcrumb={crumbs}>
+  <PageHero eyebrow="Program" title={d.title} lede={d.tagline} crumbs={crumbs} />
+  <section class="section-tight">
+    <div class="narrow">
+      <div class="prose"><Content /></div>
+      <p class="note" style="margin-top:2rem">This page explains how our programs work. It isn't veterinary advice — for questions about your own pet's health, please talk with your veterinarian.</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a href="/foster" class="btn btn-primary">Foster</a>
+        <a href="/donate" class="btn btn-ghost" data-action="nav-donate">Donate</a>
+        <a href="/contact" class="text-link">Ask a question <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight section-sand">
+    <div class="wrap">
+      <h2 style="margin-bottom:1.5rem">Explore our other programs</h2>
+      <div class="grid grid-3">
+        {others.slice(0, 5).map((p) => (
+          <a href={`/programs/${p.id}`} class="card"><span class="card-icon"><Icon name={p.data.icon} size={26} /></span><h3>{p.data.title}</h3><p>{p.data.summary}</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

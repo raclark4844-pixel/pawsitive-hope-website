@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import faq from '../data/faq.json';
+import shirt from '../assets/foster-shirt.jpeg';
+const qs = faq.filter((f) => f.topic === 'Fostering');
+const types = [
+  { icon: 'stethoscope', tone: '', title: 'Medical recovery', text: 'Give a pet a calm home while they recover from surgery, illness or injury, and drive them to appointments with our team.' },
+  { icon: 'family', tone: 'warm', title: 'Moms & litters', text: 'Care for a pregnant mom and her babies until weaning through Fix-a-Family. We provide all of their medical care.', href: '/programs/fix-a-family' },
+  { icon: 'heart', tone: 'honey', title: 'Hospice & Furever Fosters', text: 'Offer comfort to seniors and special-needs animals, sometimes for the rest of their lives.', href: '/programs/furever-foster-hospice' },
+  { icon: 'cat', tone: 'sage', title: 'Community cats', text: 'Give a cat a short, quiet recovery after TNVR surgery. Social cats may then be fostered for indoor homes.', href: '/programs/tnvr-community-cats' },
+];
+---
+<Base title="Foster a Dog or Cat" page="foster" description="Foster a dog or cat with Pawsitive Hope in Stark County, Ohio. We're entirely foster-based and provide medical care and vet-team support for every foster." breadcrumb={[{ name: 'Foster', url: '/foster' }]}>
+  <PageHero eyebrow="Foster" title="Open your home. Change a life." lede="We are entirely foster-based, so every animal we save heals in a home like yours. You give the love and the couch; we give the medical care and the guidance." crumbs={[{ name: 'Foster', url: '/foster' }]}>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={site.links.fosterDog} target="_blank" rel="noopener" data-action="foster-dog"><Icon name="dog" size={22} /> Apply to foster a dog</a>
+      <a class="btn btn-primary" href={site.links.fosterCat} target="_blank" rel="noopener" data-action="foster-cat"><Icon name="cat" size={22} /> Apply to foster a cat</a>
+    </div>
+    <p class="muted" style="margin-top:.9rem;font-size:.95rem">Applications open in Shelterluv in a new tab. Questions first? <a href={`mailto:${site.email.general}?subject=${encodeURIComponent('Foster question')}`} data-action="contact-email">Email us</a>.</p>
+  </PageHero>
+
+  <section class="section-tight" aria-labelledby="types-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Ways to foster</p><h2 id="types-h">Find the kind of fostering that fits your life</h2></div>
+      <div class="grid grid-4">
+        {types.map((t) => (
+          <article class="card reveal">
+            <span class:list={['card-icon', t.tone]}><Icon name={t.icon} size={28} /></span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            {t.href && <a class="text-link" href={t.href}>Learn more <Icon name="arrow" size={18} /></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="deal-h">
+    <div class="wrap split">
+      <div class="photo-card" style="max-width:460px;justify-self:center">
+        <Image src={shirt} widths={[400, 700]} sizes="(max-width: 860px) 90vw, 460px" alt="Back of a black Pawsitive Hope shirt that reads Educate, Advocate, Inspire, Save, Foster, with a paw print in place of the O" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="deal-h">You bring the love. We bring the vet team.</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem;gap:1rem">
+          <div>
+            <h3 style="font-size:1.1rem">Pawsitive Hope provides</h3>
+            <ul class="checklist">
+              <li><Icon name="check" size={22} /> Veterinary care and a care plan</li>
+              <li><Icon name="check" size={22} /> Guidance on supplies</li>
+              <li><Icon name="check" size={22} /> A team to call with questions</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:1.1rem">You provide</h3>
+            <ul class="checklist">
+              <li><Icon name="check" size={22} /> A safe, caring home</li>
+              <li><Icon name="check" size={22} /> Daily care and the care plan</li>
+              <li><Icon name="check" size={22} /> Rides to medical appointments</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" style="margin-top:1.5rem">Ask us what supplies are available for the animal you'd foster. Our <a href="/donate#supplies">wishlists</a> keep fosters stocked.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" aria-labelledby="faq-h">
+    <div class="narrow">
+      <h2 id="faq-h">Foster questions</h2>
+      <div class="faq" style="margin-top:1.5rem">
+        {qs.map((f) => <details><summary>{f.q}</summary><div class="answer" set:html={f.a} /></details>)}
+      </div>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn-primary" href={site.links.fosterDog} target="_blank" rel="noopener" data-action="foster-dog"><Icon name="dog" size={22} /> Foster a dog</a>
+        <a class="btn btn-primary" href={site.links.fosterCat} target="_blank" rel="noopener" data-action="foster-cat"><Icon name="cat" size={22} /> Foster a cat</a>
+      </div>
+    </div>
+  </section>
+</Base>

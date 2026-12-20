@@ -1,110 +1,43 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "page_id", "value": "1341" }], "destination": "/events", "permanent": false },
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/adoptable-animals", "destination": "/adopt", "permanent": true },
+    { "source": "/howtohelp", "destination": "/how-to-help", "permanent": true },
+    { "source": "/how-to-help-2", "destination": "/how-to-help", "permanent": true },
+    { "source": "/animals-in-medical-care", "destination": "/programs", "permanent": true },
+    { "source": "/animals-in-medical-care/furever-fosters", "destination": "/programs/furever-foster-hospice", "permanent": true },
+    { "source": "/animals-in-medical-care/special-medical-needs-animals", "destination": "/programs/advanced-medical-cases", "permanent": true },
+    { "source": "/animals-in-medical-care/paw-patients", "destination": "/programs/advanced-medical-cases", "permanent": true },
+    { "source": "/animals-in-medical-care/crossing-the-rainbow-bridge", "destination": "/stories#rainbow-bridge", "permanent": true },
+    { "source": "/animals-in-medical-care/:path*", "destination": "/programs", "permanent": true },
+    { "source": "/store", "destination": "/donate#shop", "permanent": false },
+    { "source": "/cart", "destination": "/donate#shop", "permanent": false },
+    { "source": "/shop", "destination": "/donate#shop", "permanent": false },
+    { "source": "/raffle", "destination": "/events", "permanent": false },
+    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/feed", "destination": "/stories", "permanent": false }
+  ],
+  "headers": [
     {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
     },
     {
-      "source": "/about-us",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/about-us/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/adoptable-animals",
-      "destination": "/adopt",
-      "permanent": true
-    },
-    {
-      "source": "/adoptable-animals/",
-      "destination": "/adopt",
-      "permanent": true
-    },
-    {
-      "source": "/howtohelp",
-      "destination": "/donate",
-      "permanent": true
-    },
-    {
-      "source": "/howtohelp/",
-      "destination": "/donate",
-      "permanent": true
-    },
-    {
-      "source": "/volunteer/",
-      "destination": "/volunteer",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care",
-      "destination": "/programs",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/",
-      "destination": "/programs",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/furever-fosters",
-      "destination": "/programs/furever-foster-hospice",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/furever-fosters/",
-      "destination": "/programs/furever-foster-hospice",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/special-medical-needs-animals",
-      "destination": "/programs/advanced-medical-cases",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/special-medical-needs-animals/",
-      "destination": "/programs/advanced-medical-cases",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/:path*",
-      "destination": "/programs",
-      "permanent": true
-    },
-    {
-      "source": "/animals-in-medical-care/:path*/",
-      "destination": "/programs",
-      "permanent": true
-    },
-    {
-      "source": "/events",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
-      "source": "/events/",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
-      "source": "/store",
-      "destination": "/donate",
-      "permanent": true
-    },
-    {
-      "source": "/store/",
-      "destination": "/donate",
-      "permanent": true
-    },
-    {
-      "source": "/sitemap_index.xml",
-      "destination": "/sitemap.xml",
-      "permanent": true
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }

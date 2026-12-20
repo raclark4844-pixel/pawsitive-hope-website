@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const m = (addr: string, subject: string) => `mailto:${addr}?subject=${encodeURIComponent(subject)}`;
+const topics = [
+  { icon: 'paw', tone: 'sage', title: 'Adoptions', text: 'Questions about a pet, or sending vet records? Put the pet’s name in the subject line.', addr: site.email.adoptions, subject: 'Adoption: [pet name]', action: 'adopt-email' },
+  { icon: 'foster', tone: 'warm', title: 'Fostering & volunteering', text: 'Tell us your availability and how you’d like to help.', addr: site.email.general, subject: 'Fostering or volunteering', action: 'contact-email' },
+  { icon: 'stethoscope', tone: '', title: 'Programs', text: 'Fix-a-Family, TNVR and community cats, low-income spay/neuter.', addr: site.email.general, subject: 'Program question', action: 'contact-email' },
+  { icon: 'heart', tone: 'honey', title: 'Donations & everything else', text: 'Wishlists, fundraising, sponsorships, or general questions.', addr: site.email.general, subject: 'Question', action: 'contact-email' },
+];
+---
+<Base title="Contact" page="contact" description="Contact Pawsitive Hope, a foster-based animal rescue in the Canal Fulton / North Canton, Ohio area. Email is the fastest way to reach us." breadcrumb={[{ name: 'Contact', url: '/contact' }]}>
+  <PageHero eyebrow="Contact" title="We'd love to hear from you" lede="Email is the best way to reach our small team. Choose the topic that fits so your message gets to the right person." crumbs={[{ name: 'Contact', url: '/contact' }]} />
+  <section class="section-tight">
+    <div class="wrap grid grid-2">
+      {topics.map((t) => (
+        <article class="card">
+          <span class:list={['card-icon', t.tone]}><Icon name={t.icon} size={28} /></span>
+          <h2 style="font-size:1.35rem">{t.title}</h2>
+          <p>{t.text}</p>
+          <a class="text-link" href={m(t.addr, t.subject)} data-action={t.action}><Icon name="mail" size={18} /> {t.addr}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap grid grid-2">
+      <div class="card"><span class="card-icon sage"><Icon name="pin" size={28} /></span><h2 style="font-size:1.35rem">Where we are</h2><p>We're a foster-based rescue in the {site.locality} area, serving {site.area}. Our animals live in foster homes, so visits are by appointment only.</p></div>
+      <div class="card"><span class="card-icon"><Icon name="megaphone" size={28} /></span><h2 style="font-size:1.35rem">Follow along</h2><p>Daily updates, new pets and event announcements.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={site.social.facebook} target="_blank" rel="noopener" data-action="social-facebook"><Icon name="facebook" size={20} /> Facebook</a>
+          <a class="btn btn-ghost" href={site.social.instagram} target="_blank" rel="noopener" data-action="social-instagram"><Icon name="instagram" size={20} /> Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

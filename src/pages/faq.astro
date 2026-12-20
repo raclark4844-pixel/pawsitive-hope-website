@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import faq from '../data/faq.json';
+const topics = [...new Set(faq.map((f) => f.topic))];
+const strip = (h: string) => h.replace(/<[^>]+>/g, '');
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) }];
+---
+<Base title="FAQ" page="faq" description="Answers to common questions about adopting, fostering, programs and donating at Pawsitive Hope in Stark County, Ohio." breadcrumb={[{ name: 'FAQ', url: '/faq' }]} schema={schema}>
+  <PageHero eyebrow="FAQ" title="Questions, answered" lede="Can't find what you need? Email us and a real person will get back to you." crumbs={[{ name: 'FAQ', url: '/faq' }]} />
+  <section class="section-tight">
+    <div class="narrow">
+      {topics.map((t) => (
+        <>
+          <h2 class="faq-topic">{t}</h2>
+          <div class="faq">{faq.filter((f) => f.topic === t).map((f) => <details><summary>{f.q}</summary><div class="answer" set:html={f.a} /></details>)}</div>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>
